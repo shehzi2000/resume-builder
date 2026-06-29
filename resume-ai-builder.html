@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder — Build Your Dream Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0f172a;
+  --accent: #6366f1;
+  --accent2: #8b5cf6;
+  --bg: #1e293b;
+  --bg2: #0f172a;
+  --card: rgba(255,255,255,0.05);
+  --card-border: rgba(99,102,241,0.3);
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --glass: rgba(15,23,42,0.7);
+  --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --radius: 16px;
+  --shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+.theme-emerald {
+  --primary: #064e3b; --accent: #10b981; --accent2: #34d399;
+  --bg: #022c22; --bg2: #011a15; --card: rgba(255,255,255,0.04);
+  --card-border: rgba(16,185,129,0.3); --glass: rgba(2,44,34,0.7);
+  --gradient: linear-gradient(135deg, #10b981, #34d399);
+}
+.theme-purple {
+  --primary: #3b0764; --accent: #a855f7; --accent2: #c084fc;
+  --bg: #1e0536; --bg2: #0d0220; --card: rgba(255,255,255,0.04);
+  --card-border: rgba(168,85,247,0.3); --glass: rgba(30,5,54,0.7);
+  --gradient: linear-gradient(135deg, #a855f7, #c084fc);
+}
+.theme-crimson {
+  --primary: #450a0a; --accent: #ef4444; --accent2: #f87171;
+  --bg: #1c0505; --bg2: #0d0202; --card: rgba(255,255,255,0.04);
+  --card-border: rgba(239,68,68,0.3); --glass: rgba(28,5,5,0.7);
+  --gradient: linear-gradient(135deg, #ef4444, #f87171);
+}
+.theme-golden {
+  --primary: #713f12; --accent: #f59e0b; --accent2: #fbbf24;
+  --bg: #1c0a00; --bg2: #0d0500; --card: rgba(255,255,255,0.04);
+  --card-border: rgba(245,158,11,0.3); --glass: rgba(28,10,0,0.7);
+  --gradient: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border);padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s;}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px;}
+.logo-icon{width:36px;height:36px;background:var(--gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;-webkit-text-fill-color:white;box-shadow:0 0 20px var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.theme-switcher{display:flex;gap:8px;align-items:center;}
+.theme-btn{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform 0.2s,border-color 0.2s;}
+.theme-btn:hover,.theme-btn.active{transform:scale(1.3);border-color:white;}
+.t1{background:#6366f1;} .t2{background:#10b981;} .t3{background:#a855f7;} .t4{background:#ef4444;} .t5{background:#f59e0b;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px;}
+#particle-canvas{position:absolute;inset:0;z-index:0;}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;padding:2rem;}
+.hero-badge{display:inline-block;background:rgba(99,102,241,0.15);border:1px solid var(--card-border);color:var(--accent);padding:6px 16px;border-radius:100px;font-size:0.8rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:1px;}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;}
+.gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.typing-wrapper{font-size:1.2rem;color:var(--text2);margin-bottom:1rem;}
+.typing-text{color:var(--accent);font-weight:600;}
+.hero-sub{font-size:1.1rem;color:var(--text2);margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gradient);color:white;border:none;padding:14px 32px;border-radius:100px;font-size:1rem;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 30px rgba(99,102,241,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(99,102,241,0.6);}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--card-border);padding:14px 32px;border-radius:100px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-secondary:hover{background:var(--card);border-color:var(--accent);}
+
+/* FLOATING RESUME CARD */
+.hero-3d{position:absolute;right:5%;top:50%;transform:translateY(-50%);perspective:1000px;z-index:1;}
+.floating-card{width:220px;background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);border:1px solid var(--card-border);border-radius:16px;padding:20px;transform-style:preserve-3d;animation:float 4s ease-in-out infinite;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+@keyframes float{0%,100%{transform:rotateX(5deg) rotateY(-10deg) translateY(0);}50%{transform:rotateX(-5deg) rotateY(10deg) translateY(-20px);}}
+.fc-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fc-avatar{width:40px;height:40px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;}
+.fc-name{font-size:0.85rem;font-weight:700;}
+.fc-role{font-size:0.7rem;color:var(--text2);}
+.fc-line{height:4px;border-radius:2px;background:rgba(255,255,255,0.1);margin:6px 0;}
+.fc-line.accent{background:var(--gradient);width:60%;}
+.fc-skill{display:inline-block;background:rgba(99,102,241,0.2);border-radius:4px;padding:2px 8px;font-size:0.65rem;color:var(--accent);margin:2px;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.section-label{text-align:center;color:var(--accent);font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;}
+.section-title{text-align:center;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:1rem;}
+.section-sub{text-align:center;color:var(--text2);max-width:600px;margin:0 auto 3rem;}
+
+/* BUILDER */
+#builder{background:var(--bg2);}
+.builder-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1400px;margin:0 auto;}
+@media(max-width:900px){.builder-layout{grid-template-columns:1fr;}}
+.form-panel{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(10px);}
+.progress-bar-wrap{margin-bottom:1.5rem;}
+.progress-info{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text2);margin-bottom:6px;}
+.progress-track{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gradient);border-radius:3px;transition:width 0.5s;}
+.step-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.step-tab{padding:6px 12px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;border:1px solid var(--card-border);background:transparent;color:var(--text2);transition:all 0.2s;}
+.step-tab.active{background:var(--gradient);color:white;border-color:transparent;}
+.step-tab.done{border-color:var(--accent);color:var(--accent);}
+.step-content{display:none;}
+.step-content.active{display:block;}
+.form-group{margin-bottom:1rem;}
+label{display:block;font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:6px;}
+input,textarea,select{width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:0.9rem;font-family:'Inter',sans-serif;transition:border-color 0.2s;outline:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:80px;}
+select option{background:#1e293b;color:white;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.ai-btn{background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.2));border:1px solid var(--accent);color:var(--accent);padding:8px 16px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;}
+.ai-btn:hover{background:var(--gradient);color:white;border-color:transparent;}
+.add-btn{background:rgba(255,255,255,0.05);border:1px dashed var(--card-border);color:var(--text2);padding:8px 16px;border-radius:8px;font-size:0.85rem;cursor:pointer;width:100%;margin-top:8px;transition:all 0.2s;}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);}
+.remove-btn{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:4px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;}
+.entry-card{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:12px;padding:1rem;margin-bottom:1rem;position:relative;}
+.entry-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;}
+.skills-container{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;}
+.skill-tag{background:rgba(99,102,241,0.15);border:1px solid var(--card-border);color:var(--accent);padding:5px 12px;border-radius:100px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.skill-tag:hover{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#ef4444;}
+.skill-input-row{display:flex;gap:8px;}
+.skill-input-row input{flex:1;}
+.step-nav{display:flex;justify-content:space-between;margin-top:1.5rem;}
+.btn-nav{padding:10px 24px;border-radius:10px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-prev{background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text);}
+.btn-next{background:var(--gradient);border:none;color:white;box-shadow:0 0 20px rgba(99,102,241,0.4);}
+.photo-upload{display:flex;align-items:center;gap:1rem;}
+.photo-preview{width:70px;height:70px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:white;overflow:hidden;flex-shrink:0;}
+.photo-preview img{width:100%;height:100%;object-fit:cover;}
+.upload-btn{background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text);padding:8px 16px;border-radius:8px;font-size:0.85rem;cursor:pointer;transition:all 0.2s;}
+.upload-btn:hover{border-color:var(--accent);}
+#photo-input{display:none;}
+
+/* LIVE PREVIEW */
+.preview-panel{position:sticky;top:90px;height:calc(100vh - 110px);overflow-y:auto;}
+.preview-header{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;}
+.preview-action-btn{background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text);padding:8px 14px;border-radius:8px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.preview-action-btn:hover{background:var(--gradient);border-color:transparent;color:white;}
+.resume-preview{background:white;color:#1a1a1a;border-radius:12px;padding:2rem;min-height:400px;font-size:0.85rem;line-height:1.5;}
+.rp-header{border-bottom:3px solid #6366f1;padding-bottom:1rem;margin-bottom:1rem;}
+.rp-name{font-size:1.6rem;font-weight:800;color:#0f172a;}
+.rp-title{font-size:1rem;color:#6366f1;font-weight:600;}
+.rp-contact{font-size:0.78rem;color:#64748b;margin-top:4px;display:flex;flex-wrap:wrap;gap:8px;}
+.rp-section{margin-bottom:1.2rem;}
+.rp-section-title{font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#6366f1;margin-bottom:8px;padding-bottom:3px;border-bottom:1px solid #e2e8f0;}
+.rp-item{margin-bottom:10px;}
+.rp-item-header{display:flex;justify-content:space-between;font-weight:700;font-size:0.85rem;}
+.rp-item-sub{color:#64748b;font-size:0.78rem;}
+.rp-item-desc{margin-top:4px;font-size:0.8rem;color:#374151;}
+.rp-skills{display:flex;flex-wrap:wrap;gap:6px;}
+.rp-skill{background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 10px;border-radius:100px;font-size:0.75rem;color:#374151;}
+.rp-summary{font-size:0.82rem;color:#374151;line-height:1.6;}
+.no-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;color:var(--text2);}
+
+/* TEMPLATES */
+#templates{background:var(--bg);}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+.template-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.3s;transform-style:preserve-3d;}
+.template-card:hover{transform:translateY(-8px) rotateX(3deg);box-shadow:0 30px 60px rgba(0,0,0,0.4);}
+.template-card.selected{border-color:var(--accent);box-shadow:0 0 30px rgba(99,102,241,0.4);}
+.template-thumb{height:160px;position:relative;overflow:hidden;}
+.t-thumb-1{background:linear-gradient(135deg,#0f172a,#1e293b);}
+.t-thumb-2{background:linear-gradient(135deg,#f8fafc,#e2e8f0);}
+.t-thumb-3{background:linear-gradient(135deg,#020617,#0f172a);}
+.t-thumb-4{background:linear-gradient(135deg,#1c1917,#292524);}
+.t-thumb-5{background:linear-gradient(135deg,#450a0a,#7f1d1d);}
+.t-thumb-6{background:linear-gradient(135deg,#f0fdf4,#dcfce7);}
+.thumb-lines{position:absolute;inset:16px;}
+.thumb-line{height:5px;border-radius:2px;margin-bottom:5px;background:rgba(255,255,255,0.15);}
+.thumb-line.accent{background:rgba(99,102,241,0.8);width:60%;}
+.thumb-line.short{width:40%;}
+.t-thumb-2 .thumb-line,.t-thumb-6 .thumb-line{background:rgba(0,0,0,0.1);}
+.t-thumb-2 .thumb-line.accent,.t-thumb-6 .thumb-line.accent{background:rgba(99,102,241,0.6);}
+.template-info{padding:1rem;}
+.template-name{font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;}
+.template-btns{display:flex;gap:6px;}
+.tpl-btn{flex:1;padding:6px;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;}
+.tpl-select{background:var(--gradient);border:none;color:white;}
+.tpl-preview{background:transparent;border:1px solid var(--card-border);color:var(--text2);}
+.tpl-preview:hover{border-color:var(--accent);color:var(--accent);}
+
+/* FEATURES */
+#features{background:var(--bg2);}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+.feature-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.5rem;transition:transform 0.3s;transform-style:preserve-3d;cursor:default;}
+.feature-card:hover{transform:translateY(-5px) rotateX(5deg) rotateY(-3deg);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.feature-icon{width:50px;height:50px;border-radius:14px;background:rgba(99,102,241,0.15);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:1rem;}
+.feature-title{font-weight:700;margin-bottom:0.5rem;}
+.feature-desc{color:var(--text2);font-size:0.88rem;line-height:1.6;}
+.ats-btn{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;background:var(--gradient);border:none;color:white;padding:8px 16px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;transition:transform 0.2s;}
+.ats-btn:hover{transform:scale(1.04);}
+.ats-result{margin-top:12px;display:none;}
+.ats-score-ring{text-align:center;margin:8px 0;}
+.ats-score-num{font-size:2rem;font-weight:800;}
+.ats-score-bar{height:8px;border-radius:4px;background:rgba(255,255,255,0.1);overflow:hidden;margin-top:6px;}
+.ats-score-fill{height:100%;border-radius:4px;transition:width 1s;}
+
+/* STATS */
+#stats{background:var(--bg);padding:4rem 2rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;max-width:900px;margin:0 auto;}
+.stat-card{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:2rem 1rem;}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{color:var(--text2);font-size:0.85rem;margin-top:4px;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg2);}
+.testimonials-wrap{max-width:900px;margin:0 auto;position:relative;overflow:hidden;}
+.testimonials-slider{display:flex;transition:transform 0.5s ease;}
+.testimonial-card{min-width:100%;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:2rem;}
+.testi-avatar{width:50px;height:50px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;}
+.testi-info{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.testi-name{font-weight:700;}
+.testi-role{color:var(--text2);font-size:0.82rem;}
+.testi-stars{color:#f59e0b;font-size:1.1rem;margin-bottom:0.75rem;}
+.testi-quote{color:var(--text2);font-size:0.92rem;line-height:1.7;font-style:italic;}
+.testi-dots{display:flex;justify-content:center;gap:8px;margin-top:1.5rem;}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s;}
+.testi-dot.active{background:var(--accent);width:24px;border-radius:4px;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--card-border);padding:4rem 2rem 2rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:2rem;max-width:1200px;margin:0 auto 3rem;}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;}.hero-3d{display:none;}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+.footer-brand .logo{font-size:1.3rem;margin-bottom:0.75rem;display:inline-block;}
+.footer-tagline{color:var(--text2);font-size:0.88rem;line-height:1.6;}
+.footer-col h4{font-weight:700;margin-bottom:1rem;font-size:0.95rem;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:0.5rem;}
+.footer-links a{color:var(--text2);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+.footer-links a:hover{color:var(--accent);}
+.contact-item{display:flex;align-items:center;gap:10px;color:var(--text2);font-size:0.88rem;margin-bottom:0.75rem;text-decoration:none;transition:color 0.2s;}
+.contact-item:hover{color:var(--accent);}
+.contact-icon{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:white;border:none;padding:10px 20px;border-radius:100px;font-size:0.88rem;font-weight:700;cursor:pointer;margin-top:0.5rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;}
+.whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,0.4);}
+.footer-bottom{border-top:1px solid var(--card-border);padding-top:1.5rem;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{color:var(--text2);font-size:0.82rem;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#1e293b;border:1px solid var(--card-border);border-radius:20px;padding:2rem;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.modal-close{background:rgba(255,255,255,0.1);border:none;color:var(--text);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:2rem;right:2rem;z-index:99999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:#1e293b;border:1px solid var(--card-border);border-radius:12px;padding:12px 20px;font-size:0.88rem;display:flex;align-items:center;gap:10px;animation:slideIn 0.3s ease;box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.toast.success{border-left:3px solid #10b981;}
+.toast.error{border-left:3px solid #ef4444;}
+.toast.info{border-left:3px solid var(--accent);}
+@keyframes slideIn{from{transform:translateX(100px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes slideOut{to{transform:translateX(120px);opacity:0;}}
+
+/* SPINNER */
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* LANG SELECT */
+.lang-entry{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px;}
+
+/* PRINT */
+@media print{
+  body *{visibility:hidden;}
+  .resume-preview,
+  .resume-preview *{visibility:visible;}
+  .resume-preview{position:fixed;left:0;top:0;width:100%;background:white !important;color:#1a1a1a !important;}
+  nav,.preview-header,.form-panel,#templates,#features,#stats,#testimonials,footer,.toast-container{display:none !important;}
+}
+
+/* ATS */
+.ats-details{font-size:0.8rem;color:var(--text2);margin-top:8px;}
+.ats-item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    Resume Builder
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#builder">Builder</a></li>
+    <li><a href="#templates">Templates</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="theme-switcher">
+    <button class="theme-btn t1 active" onclick="setTheme('')" title="Midnight Blue"></button>
+    <button class="theme-btn t2" onclick="setTheme('theme-emerald')" title="Emerald Dark"></button>
+    <button class="theme-btn t3" onclick="setTheme('theme-purple')" title="Royal Purple"></button>
+    <button class="theme-btn t4" onclick="setTheme('theme-crimson')" title="Crimson Fire"></button>
+    <button class="theme-btn t5" onclick="setTheme('theme-golden')" title="Golden Luxe"></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">✦ AI-POWERED RESUME BUILDER</div>
+    <h1 class="hero-title">
+      Build Your <span class="gradient-text">Dream Resume</span><br>with AI
+    </h1>
+    <div class="typing-wrapper">
+      Perfect for <span class="typing-text" id="typing-el">Software Engineer</span>
+    </div>
+    <p class="hero-sub">Smart. Fast. Professional. ATS-Optimized.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">🚀 Build My Resume</button>
+      <button class="btn-secondary" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">🎨 See Templates</button>
+    </div>
+  </div>
+  <div class="hero-3d">
+    <div class="floating-card" id="floating-card">
+      <div class="fc-header">
+        <div class="fc-avatar">JD</div>
+        <div>
+          <div class="fc-name">John Doe</div>
+          <div class="fc-role">Software Engineer</div>
+        </div>
+      </div>
+      <div class="fc-line accent"></div>
+      <div class="fc-line"></div>
+      <div class="fc-line short"></div>
+      <div class="fc-line"></div>
+      <div class="fc-line short"></div>
+      <div style="margin-top:8px;">
+        <span class="fc-skill">React</span>
+        <span class="fc-skill">Node.js</span>
+        <span class="fc-skill">AI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder">
+  <div class="section-label">✦ BUILD YOUR RESUME</div>
+  <h2 class="section-title">Craft Your Perfect <span class="gradient-text">Resume</span></h2>
+  <p class="section-sub">Fill in each section. AI helps you write better content at every step.</p>
+  <div class="builder-layout">
+
+    <!-- FORM PANEL -->
+    <div class="form-panel">
+      <div class="progress-bar-wrap">
+        <div class="progress-info"><span id="step-label">Step 1 of 8</span><span id="pct-label">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:12%"></div></div>
+      </div>
+      <div class="step-tabs" id="step-tabs"></div>
+
+      <!-- STEP 1: PERSONAL INFO -->
+      <div class="step-content active" id="step-1">
+        <div class="photo-upload" style="margin-bottom:1.2rem;">
+          <div class="photo-preview" id="photo-preview">👤</div>
+          <div>
+            <p style="font-size:0.82rem;color:var(--text2);margin-bottom:6px;">Profile Photo</p>
+            <button class="upload-btn" onclick="document.getElementById('photo-input').click()">📷 Upload Photo</button>
+            <input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(this)">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="p-name" placeholder="John Doe" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Job Title</label><input type="text" id="p-title" placeholder="Software Engineer" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" id="p-email" placeholder="john@example.com" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="p-phone" placeholder="+1 234 567 890" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-group"><label>Location</label><input type="text" id="p-location" placeholder="San Francisco, CA" oninput="updatePreview()"></div>
+        <div class="form-row">
+          <div class="form-group"><label>LinkedIn URL</label><input type="url" id="p-linkedin" placeholder="linkedin.com/in/johndoe" oninput="updatePreview()"></div>
+          <div class="form-group"><label>GitHub URL</label><input type="url" id="p-github" placeholder="github.com/johndoe" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-group"><label>Portfolio URL</label><input type="url" id="p-portfolio" placeholder="johndoe.dev" oninput="updatePreview()"></div>
+      </div>
+
+      <!-- STEP 2: SUMMARY -->
+      <div class="step-content" id="step-2">
+        <div class="form-group">
+          <label>Professional Summary</label>
+          <textarea id="p-summary" rows="5" placeholder="Write a compelling summary about yourself..." oninput="updatePreview()"></textarea>
+        </div>
+        <button class="ai-btn" id="ai-summary-btn" onclick="generateSummary()">✨ Generate with AI</button>
+      </div>
+
+      <!-- STEP 3: EXPERIENCE -->
+      <div class="step-content" id="step-3">
+        <div id="exp-list"></div>
+        <button class="add-btn" onclick="addExp()">+ Add Experience</button>
+      </div>
+
+      <!-- STEP 4: EDUCATION -->
+      <div class="step-content" id="step-4">
+        <div id="edu-list"></div>
+        <button class="add-btn" onclick="addEdu()">+ Add Education</button>
+      </div>
+
+      <!-- STEP 5: SKILLS -->
+      <div class="step-content" id="step-5">
+        <div class="skills-container" id="skills-container"></div>
+        <div class="skill-input-row">
+          <input type="text" id="skill-input" placeholder="Type a skill and press Enter" onkeydown="addSkillKey(event)">
+          <button class="ai-btn" id="ai-skills-btn" onclick="suggestSkills()">✨ Suggest Skills</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: PROJECTS -->
+      <div class="step-content" id="step-6">
+        <div id="proj-list"></div>
+        <button class="add-btn" onclick="addProj()">+ Add Project</button>
+      </div>
+
+      <!-- STEP 7: CERTIFICATIONS -->
+      <div class="step-content" id="step-7">
+        <div id="cert-list"></div>
+        <button class="add-btn" onclick="addCert()">+ Add Certification</button>
+      </div>
+
+      <!-- STEP 8: LANGUAGES -->
+      <div class="step-content" id="step-8">
+        <div id="lang-list"></div>
+        <button class="add-btn" onclick="addLang()">+ Add Language</button>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-nav btn-prev" onclick="prevStep()">← Previous</button>
+        <button class="btn-nav btn-next" onclick="nextStep()">Next →</button>
+      </div>
+    </div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <button class="preview-action-btn" onclick="downloadPDF()">📄 Download PDF</button>
+        <button class="preview-action-btn" onclick="copyText()">📋 Copy Text</button>
+        <button class="preview-action-btn" onclick="shareLink()">🔗 Share Link</button>
+      </div>
+      <div class="resume-preview" id="resume-preview">
+        <div class="no-preview" id="no-preview">
+          <div style="font-size:3rem;margin-bottom:1rem;">📄</div>
+          <p style="color:#64748b;">Start filling in your details<br>to see your resume here</p>
+        </div>
+        <div id="preview-content" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates">
+  <div class="section-label">✦ RESUME TEMPLATES</div>
+  <h2 class="section-title">Choose Your <span class="gradient-text">Style</span></h2>
+  <p class="section-sub">Pick a template that matches your personality and industry.</p>
+  <div class="templates-grid">
+    <div class="template-card selected" id="tpl-0" onclick="selectTemplate(0)">
+      <div class="template-thumb t-thumb-1"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Executive Pro</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(0);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(0);event.stopPropagation()">Preview</button></div></div>
+    </div>
+    <div class="template-card" id="tpl-1" onclick="selectTemplate(1)">
+      <div class="template-thumb t-thumb-2"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Creative Minimal</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(1);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(1);event.stopPropagation()">Preview</button></div></div>
+    </div>
+    <div class="template-card" id="tpl-2" onclick="selectTemplate(2)">
+      <div class="template-thumb t-thumb-3"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Tech Modern</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(2);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(2);event.stopPropagation()">Preview</button></div></div>
+    </div>
+    <div class="template-card" id="tpl-3" onclick="selectTemplate(3)">
+      <div class="template-thumb t-thumb-4"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Classic Elegant</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(3);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(3);event.stopPropagation()">Preview</button></div></div>
+    </div>
+    <div class="template-card" id="tpl-4" onclick="selectTemplate(4)">
+      <div class="template-thumb t-thumb-5"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Bold Impact</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(4);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(4);event.stopPropagation()">Preview</button></div></div>
+    </div>
+    <div class="template-card" id="tpl-5" onclick="selectTemplate(5)">
+      <div class="template-thumb t-thumb-6"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div>
+      <div class="template-info"><div class="template-name">Clean Startup</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(5);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(5);event.stopPropagation()">Preview</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">✦ FEATURES</div>
+  <h2 class="section-title">Everything You <span class="gradient-text">Need</span></h2>
+  <p class="section-sub">Powerful tools to help you land your dream job faster.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI-Powered Writing</div>
+      <div class="feature-desc">Claude AI generates professional summaries, improves work descriptions, and suggests relevant skills instantly.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">ATS Score Checker</div>
+      <div class="feature-desc">Check how well your resume performs against Applicant Tracking Systems before you apply.</div>
+      <button class="ats-btn" id="ats-btn" onclick="runATS()">📊 Check ATS Score</button>
+      <div class="ats-result" id="ats-result"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">6 Pro Templates</div>
+      <div class="feature-desc">Choose from 6 professionally designed templates tailored for different industries and career stages.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <div class="feature-title">One-Click PDF Export</div>
+      <div class="feature-desc">Download your resume as a clean, print-ready PDF with a single click. No watermarks, ever.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">Multi-language Support</div>
+      <div class="feature-desc">Add multiple languages with proficiency levels to stand out in global job markets.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Privacy First</div>
+      <div class="feature-desc">Your data is saved locally in your browser. Nothing is stored on our servers without your consent.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" data-target="500000" data-suffix="+" id="stat-0">0</div><div class="stat-label">Resumes Created</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="98" data-suffix="%" id="stat-1">0</div><div class="stat-label">Interview Rate</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="6" data-suffix="" id="stat-2">0</div><div class="stat-label">Pro Templates</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="49" data-suffix="★" id="stat-3">0</div><div class="stat-label">User Rating</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">✦ TESTIMONIALS</div>
+  <h2 class="section-title">Loved by <span class="gradient-text">Thousands</span></h2>
+  <p class="section-sub">Real stories from real job seekers who landed their dream roles.</p>
+  <div class="testimonials-wrap">
+    <div class="testimonials-slider" id="testi-slider">
+      <div class="testimonial-card">
+        <div class="testi-info"><div class="testi-avatar">SK</div><div><div class="testi-name">Sarah Kim</div><div class="testi-role">UX Designer @ Google</div></div></div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Resume Builder helped me land my dream job at Google! The AI-generated summary was spot-on, and the templates are absolutely stunning. I got 3 interview calls within a week of applying."</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-info"><div class="testi-avatar">AR</div><div><div class="testi-name">Ahmed Raza</div><div class="testi-role">Backend Engineer @ Meta</div></div></div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The ATS checker feature is a game-changer. My resume score went from 58 to 92 after following the suggestions. Highly recommend this tool to every engineer."</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-info"><div class="testi-avatar">PM</div><div><div class="testi-name">Priya Mehta</div><div class="testi-role">Product Manager @ Airbnb</div></div></div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I was struggling to write my work experience section. The AI Improve button completely transformed my bullet points into powerful, results-driven statements."</p>
+      </div>
+    </div>
+    <div class="testi-dots" id="testi-dots">
+      <div class="testi-dot active" onclick="goSlide(0)"></div>
+      <div class="testi-dot" onclick="goSlide(1)"></div>
+      <div class="testi-dot" onclick="goSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">✦ Resume Builder</div>
+      <p class="footer-tagline">Build stunning, ATS-optimized resumes powered by AI. Land your dream job faster with the smartest resume builder on the web.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#builder">Builder</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <ul class="footer-links">
+        <li><a href="#">AI Writing</a></li>
+        <li><a href="#">ATS Checker</a></li>
+        <li><a href="#">PDF Export</a></li>
+        <li><a href="#">Live Preview</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a class="contact-item" href="mailto:m.raaiq.shahid@gmail.com">
+        <div class="contact-icon">📧</div>
+        m.raaiq.shahid@gmail.com
+      </a>
+      <a class="contact-item" href="tel:+923337960706">
+        <div class="contact-icon">📞</div>
+        +92 333 7960706
+      </a>
+      <a class="whatsapp-btn" href="https://wa.me/923337960706" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.126 1.526 5.858L.057 23.99l6.306-1.447A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-4.992-1.37l-.358-.214-3.742.858.893-3.63-.233-.374A9.77 9.77 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Resume Builder. Built by <strong>M. Raaiq Shahid</strong>. All rights reserved.</p>
+    <p style="color:var(--accent);font-size:0.8rem;">Powered by Claude AI ✦</p>
+  </div>
+</footer>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="preview-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-title">Resume Preview</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentStep = 1;
+const totalSteps = 8;
+let selectedTemplate = 0;
+let skills = [];
+let experiences = [];
+let educations = [];
+let projects = [];
+let certifications = [];
+let languages = [];
+let currentSlide = 0;
+
+const stepNames = ['Personal','Summary','Experience','Education','Skills','Projects','Certs','Languages'];
+
+// ═══════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════
+function setTheme(cls) {
+  document.body.className = cls;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  const idx = ['','theme-emerald','theme-purple','theme-crimson','theme-golden'].indexOf(cls);
+  document.querySelectorAll('.theme-btn')[idx].classList.add('active');
+  showToast('Theme changed!','info');
+}
+
+// ═══════════════════════════════════════════
+// PARTICLES
+// ═══════════════════════════════════════════
+(function initParticles() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  for (let i = 0; i < 80; i++) {
+    particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-.5)*.5, vy: (Math.random()-.5)*.5, r: Math.random()*2+1 });
+  }
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>canvas.width) p.vx*=-1;
+      if(p.y<0||p.y>canvas.height) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(99,102,241,0.5)'; ctx.fill();
+    });
+    particles.forEach((p,i) => {
+      for(let j=i+1;j<particles.length;j++) {
+        const d = Math.hypot(p.x-particles[j].x,p.y-particles[j].y);
+        if(d<100) { ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(99,102,241,${0.15*(1-d/100)})`; ctx.lineWidth=0.5; ctx.stroke(); }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════════════════════════════════════
+// TYPING EFFECT
+// ═══════════════════════════════════════════
+(function initTyping() {
+  const words = ['Software Engineer','UI/UX Designer','Data Scientist','Product Manager','Full Stack Dev','DevOps Engineer'];
+  let wi=0,ci=0,del=false;
+  const el = document.getElementById('typing-el');
+  function type() {
+    const word = words[wi];
+    if (!del) { el.textContent = word.slice(0,++ci); if(ci===word.length){del=true;setTimeout(type,1500);return;} }
+    else { el.textContent = word.slice(0,--ci); if(ci===0){del=false;wi=(wi+1)%words.length;} }
+    setTimeout(type, del?50:80);
+  }
+  type();
+})();
+
+// ═══════════════════════════════════════════
+// 3D CARD MOUSE MOVE
+// ═══════════════════════════════════════════
+document.addEventListener('mousemove', e => {
+  const card = document.getElementById('floating-card');
+  if(!card) return;
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left+rect.width/2, cy = rect.top+rect.height/2;
+  const rx = (e.clientY-cy)/20, ry = -(e.clientX-cx)/20;
+  card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+});
+
+// ═══════════════════════════════════════════
+// STEP NAVIGATION
+// ═══════════════════════════════════════════
+function buildTabs() {
+  const c = document.getElementById('step-tabs');
+  c.innerHTML = stepNames.map((n,i)=>`<button class="step-tab${i+1===currentStep?' active':i+1<currentStep?' done':''}" onclick="goStep(${i+1})">${i+1}.${n}</button>`).join('');
+}
+function goStep(n) {
+  document.querySelectorAll('.step-content').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`step-${n}`).classList.add('active');
+  currentStep = n;
+  const pct = Math.round((n/totalSteps)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('step-label').textContent = `Step ${n} of ${totalSteps}`;
+  document.getElementById('pct-label').textContent = pct+'%';
+  buildTabs();
+  saveLocal();
+}
+function nextStep() { if(currentStep<totalSteps) goStep(currentStep+1); }
+function prevStep() { if(currentStep>1) goStep(currentStep-1); }
+buildTabs();
+
+// ═══════════════════════════════════════════
+// PHOTO UPLOAD
+// ═══════════════════════════════════════════
+function handlePhoto(input) {
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById('photo-preview');
+    prev.innerHTML = `<img src="${e.target.result}" alt="photo">`;
+    updatePreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ═══════════════════════════════════════════
+// EXPERIENCE
+// ═══════════════════════════════════════════
+function addExp(data={}) {
+  const id = Date.now();
+  experiences.push({id,...data});
+  renderExp();
+}
+function renderExp() {
+  const c = document.getElementById('exp-list'); c.innerHTML='';
+  experiences.forEach((e,i) => {
+    c.innerHTML += `<div class="entry-card" id="exp-${e.id}">
+      <div class="entry-card-header"><strong>Experience ${i+1}</strong><button class="remove-btn" onclick="removeExp(${e.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Company</label><input type="text" value="${e.company||''}" placeholder="Google Inc." oninput="experiences[${i}].company=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Role</label><input type="text" value="${e.role||''}" placeholder="Senior Engineer" oninput="experiences[${i}].role=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Start Date</label><input type="text" value="${e.start||''}" placeholder="Jan 2022" oninput="experiences[${i}].start=this.value;updatePreview()"></div>
+        <div class="form-group"><label>End Date</label><input type="text" value="${e.end||''}" placeholder="Present" oninput="experiences[${i}].end=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea oninput="experiences[${i}].desc=this.value;updatePreview()">${e.desc||''}</textarea></div>
+      <button class="ai-btn" onclick="improveExp(${i})">✨ Improve with AI</button>
+    </div>`;
+  });
+}
+function removeExp(id) { experiences=experiences.filter(e=>e.id!==id); renderExp(); updatePreview(); }
+
+// ═══════════════════════════════════════════
+// EDUCATION
+// ═══════════════════════════════════════════
+function addEdu(data={}) { educations.push({id:Date.now(),...data}); renderEdu(); }
+function renderEdu() {
+  const c = document.getElementById('edu-list'); c.innerHTML='';
+  educations.forEach((e,i) => {
+    c.innerHTML += `<div class="entry-card">
+      <div class="entry-card-header"><strong>Education ${i+1}</strong><button class="remove-btn" onclick="removeEdu(${e.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Degree</label><input type="text" value="${e.degree||''}" placeholder="B.S. Computer Science" oninput="educations[${i}].degree=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Institution</label><input type="text" value="${e.inst||''}" placeholder="MIT" oninput="educations[${i}].inst=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Year</label><input type="text" value="${e.year||''}" placeholder="2020" oninput="educations[${i}].year=this.value;updatePreview()"></div>
+        <div class="form-group"><label>GPA</label><input type="text" value="${e.gpa||''}" placeholder="3.8/4.0" oninput="educations[${i}].gpa=this.value;updatePreview()"></div>
+      </div>
+    </div>`;
+  });
+}
+function removeEdu(id) { educations=educations.filter(e=>e.id!==id); renderEdu(); updatePreview(); }
+
+// ═══════════════════════════════════════════
+// SKILLS
+// ═══════════════════════════════════════════
+function addSkillKey(e) { if(e.key==='Enter'){addSkill(document.getElementById('skill-input').value);document.getElementById('skill-input').value='';} }
+function addSkill(s) { s=s.trim(); if(!s||skills.includes(s)) return; skills.push(s); renderSkills(); updatePreview(); }
+function removeSkill(s) { skills=skills.filter(k=>k!==s); renderSkills(); updatePreview(); }
+function renderSkills() {
+  const c = document.getElementById('skills-container'); c.innerHTML='';
+  skills.forEach(s => { c.innerHTML+=`<span class="skill-tag" onclick="removeSkill('${s}')">${s} ✕</span>`; });
+}
+
+// ═══════════════════════════════════════════
+// PROJECTS
+// ═══════════════════════════════════════════
+function addProj(data={}) { projects.push({id:Date.now(),...data}); renderProj(); }
+function renderProj() {
+  const c = document.getElementById('proj-list'); c.innerHTML='';
+  projects.forEach((p,i) => {
+    c.innerHTML += `<div class="entry-card">
+      <div class="entry-card-header"><strong>Project ${i+1}</strong><button class="remove-btn" onclick="removeProj(${p.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Project Name</label><input type="text" value="${p.name||''}" placeholder="AI Chatbot" oninput="projects[${i}].name=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Tech Stack</label><input type="text" value="${p.tech||''}" placeholder="React, Node.js, OpenAI" oninput="projects[${i}].tech=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea oninput="projects[${i}].desc=this.value;updatePreview()">${p.desc||''}</textarea></div>
+      <div class="form-group"><label>Live URL</label><input type="url" value="${p.url||''}" placeholder="https://myproject.com" oninput="projects[${i}].url=this.value;updatePreview()"></div>
+      <button class="ai-btn" onclick="enhanceProj(${i})">✨ Enhance with AI</button>
+    </div>`;
+  });
+}
+function removeProj(id) { projects=projects.filter(p=>p.id!==id); renderProj(); updatePreview(); }
+
+// ═══════════════════════════════════════════
+// CERTIFICATIONS
+// ═══════════════════════════════════════════
+function addCert(data={}) { certifications.push({id:Date.now(),...data}); renderCert(); }
+function renderCert() {
+  const c = document.getElementById('cert-list'); c.innerHTML='';
+  certifications.forEach((cert,i) => {
+    c.innerHTML += `<div class="entry-card">
+      <div class="entry-card-header"><strong>Certification ${i+1}</strong><button class="remove-btn" onclick="removeCert(${cert.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Certification Name</label><input type="text" value="${cert.name||''}" placeholder="AWS Solutions Architect" oninput="certifications[${i}].name=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Issuer</label><input type="text" value="${cert.issuer||''}" placeholder="Amazon Web Services" oninput="certifications[${i}].issuer=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Year</label><input type="text" value="${cert.year||''}" placeholder="2023" oninput="certifications[${i}].year=this.value;updatePreview()"></div>
+    </div>`;
+  });
+}
+function removeCert(id) { certifications=certifications.filter(c=>c.id!==id); renderCert(); updatePreview(); }
+
+// ═══════════════════════════════════════════
+// LANGUAGES
+// ═══════════════════════════════════════════
+function addLang(data={}) { languages.push({id:Date.now(),...data}); renderLang(); }
+function renderLang() {
+  const c = document.getElementById('lang-list'); c.innerHTML='';
+  languages.forEach((l,i) => {
+    c.innerHTML += `<div class="lang-entry">
+      <input type="text" value="${l.name||''}" placeholder="English" oninput="languages[${i}].name=this.value;updatePreview()">
+      <select oninput="languages[${i}].level=this.value;updatePreview()">
+        <option ${l.level==='Beginner'?'selected':''}>Beginner</option>
+        <option ${l.level==='Intermediate'?'selected':''}>Intermediate</option>
+        <option ${l.level==='Fluent'?'selected':''}>Fluent</option>
+        <option ${l.level==='Native'?'selected':''}>Native</option>
+      </select>
+      <button class="remove-btn" onclick="removeLang(${l.id})">🗑</button>
+    </div>`;
+  });
+}
+function removeLang(id) { languages=languages.filter(l=>l.id!==id); renderLang(); updatePreview(); }
+
+// ═══════════════════════════════════════════
+// LIVE PREVIEW
+// ═══════════════════════════════════════════
+function updatePreview() {
+  const name = document.getElementById('p-name').value;
+  const title = document.getElementById('p-title').value;
+  const noP = document.getElementById('no-preview');
+  const cont = document.getElementById('preview-content');
+  if(!name && !title) { noP.style.display='flex'; cont.style.display='none'; return; }
+  noP.style.display='none'; cont.style.display='block';
+  cont.innerHTML = buildResumeHTML();
+  saveLocal();
+}
+
+function buildResumeHTML() {
+  const name = document.getElementById('p-name').value||'Your Name';
+  const title = document.getElementById('p-title').value||'';
+  const email = document.getElementById('p-email').value||'';
+  const phone = document.getElementById('p-phone').value||'';
+  const location = document.getElementById('p-location').value||'';
+  const linkedin = document.getElementById('p-linkedin').value||'';
+  const github = document.getElementById('p-github').value||'';
+  const summary = document.getElementById('p-summary').value||'';
+  const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#6366f1';
+
+  let html = `<div class="rp-header">
+    <div class="rp-name">${name}</div>
+    <div class="rp-title" style="color:${accentColor}">${title}</div>
+    <div class="rp-contact">${[email,phone,location,linkedin,github].filter(Boolean).map(v=>`<span>${v}</span>`).join('<span style="color:#cbd5e1">·</span>')}</div>
+  </div>`;
+
+  if(summary) html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Summary</div><p class="rp-summary">${summary}</p></div>`;
+
+  if(experiences.length) {
+    html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Experience</div>`;
+    experiences.forEach(e => {
+      if(e.company||e.role) html += `<div class="rp-item"><div class="rp-item-header"><span>${e.role||''}</span><span>${e.start||''}${e.end?' – '+e.end:''}</span></div><div class="rp-item-sub">${e.company||''}</div>${e.desc?`<div class="rp-item-desc">${e.desc}</div>`:''}</div>`;
+    });
+    html += '</div>';
+  }
+
+  if(educations.length) {
+    html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Education</div>`;
+    educations.forEach(e => {
+      if(e.degree||e.inst) html += `<div class="rp-item"><div class="rp-item-header"><span>${e.degree||''}</span><span>${e.year||''}</span></div><div class="rp-item-sub">${e.inst||''}${e.gpa?' | GPA: '+e.gpa:''}</div></div>`;
+    });
+    html += '</div>';
+  }
+
+  if(skills.length) html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Skills</div><div class="rp-skills">${skills.map(s=>`<span class="rp-skill">${s}</span>`).join('')}</div></div>`;
+
+  if(projects.length) {
+    html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Projects</div>`;
+    projects.forEach(p => {
+      if(p.name) html += `<div class="rp-item"><div class="rp-item-header"><span>${p.name}</span><span style="font-size:0.78rem;color:#64748b">${p.tech||''}</span></div>${p.desc?`<div class="rp-item-desc">${p.desc}</div>`:''}</div>`;
+    });
+    html += '</div>';
+  }
+
+  if(certifications.length) {
+    html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Certifications</div>`;
+    certifications.forEach(c => {
+      if(c.name) html += `<div class="rp-item"><div class="rp-item-header"><span>${c.name}</span><span>${c.year||''}</span></div><div class="rp-item-sub">${c.issuer||''}</div></div>`;
+    });
+    html += '</div>';
+  }
+
+  if(languages.length) {
+    html += `<div class="rp-section"><div class="rp-section-title" style="color:${accentColor}">Languages</div><div class="rp-skills">`;
+    languages.forEach(l => { if(l.name) html += `<span class="rp-skill">${l.name}${l.level?' ('+l.level+')':''}</span>`; });
+    html += '</div></div>';
+  }
+
+  return html;
+}
+
+// ═══════════════════════════════════════════
+// AI FUNCTIONS (Claude API)
+// ═══════════════════════════════════════════
+async function callClaude(prompt, btnEl) {
+  const orig = btnEl.innerHTML;
+  btnEl.innerHTML = '<span class="spinner"></span> Generating...';
+  btnEl.disabled = true;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await res.json();
+    btnEl.innerHTML = orig; btnEl.disabled = false;
+    if(data.content && data.content[0]) return data.content[0].text;
+    return null;
+  } catch(e) {
+    btnEl.innerHTML = orig; btnEl.disabled = false;
+    showToast('AI request failed. Check API key.','error');
+    return null;
+  }
+}
+
+async function generateSummary() {
+  const name = document.getElementById('p-name').value||'a professional';
+  const title = document.getElementById('p-title').value||'professional';
+  const btn = document.getElementById('ai-summary-btn');
+  const result = await callClaude(
+    `Write a powerful 2-3 sentence professional resume summary for ${name}, a ${title}. Make it results-focused, ATS-friendly, and compelling. Return only the summary text, no labels or quotes.`,
+    btn
+  );
+  if(result) { document.getElementById('p-summary').value = result; updatePreview(); showToast('Summary generated!','success'); }
+}
+
+async function improveExp(idx) {
+  const exp = experiences[idx];
+  if(!exp) return;
+  const btn = document.querySelector(`#exp-${exp.id} .ai-btn`);
+  const desc = exp.desc || `Worked at ${exp.company||'company'} as ${exp.role||'professional'}`;
+  const result = await callClaude(
+    `Rewrite this work experience description to be more professional, results-driven, and ATS-friendly using strong action verbs and quantifiable achievements (use numbers/percentages where natural). Role: ${exp.role||'Professional'} at ${exp.company||'Company'}. Original: "${desc}". Return only the improved description, no quotes.`,
+    btn
+  );
+  if(result) {
+    experiences[idx].desc = result;
+    renderExp();
+    updatePreview();
+    showToast('Description improved!','success');
+  }
+}
+
+async function suggestSkills() {
+  const title = document.getElementById('p-title').value||'Software Engineer';
+  const btn = document.getElementById('ai-skills-btn');
+  const result = await callClaude(
+    `List exactly 10 highly relevant technical and soft skills for a ${title}. Return only a comma-separated list of skill names, nothing else. No numbers, no bullets, no explanations.`,
+    btn
+  );
+  if(result) {
+    result.split(',').map(s=>s.trim()).filter(Boolean).forEach(s => addSkill(s));
+    showToast('Skills suggested!','success');
+  }
+}
+
+async function enhanceProj(idx) {
+  const proj = projects[idx];
+  if(!proj) return;
+  const btn = document.querySelector(`#proj-${proj.id} .ai-btn`)||document.querySelectorAll('#proj-list .ai-btn')[idx];
+  const result = await callClaude(
+    `Rewrite this project description to be more impactful and impressive for a resume. Project: ${proj.name||'Project'}. Tech: ${proj.tech||'various technologies'}. Original description: "${proj.desc||'A software project'}". Return only the enhanced description, 2-3 sentences, no quotes.`,
+    btn
+  );
+  if(result) {
+    projects[idx].desc = result;
+    renderProj();
+    updatePreview();
+    showToast('Project enhanced!','success');
+  }
+}
+
+// ═══════════════════════════════════════════
+// PREVIEW ACTIONS
+// ═══════════════════════════════════════════
+function downloadPDF() {
+  showToast('Opening print dialog...','info');
+  setTimeout(() => window.print(), 300);
+}
+
+function copyText() {
+  const name = document.getElementById('p-name').value;
+  if(!name) { showToast('Fill in your resume first!','error'); return; }
+  const title = document.getElementById('p-title').value;
+  const email = document.getElementById('p-email').value;
+  const phone = document.getElementById('p-phone').value;
+  const summary = document.getElementById('p-summary').value;
+  let text = `${name}\n${title}\n${email} | ${phone}\n\n`;
+  if(summary) text += `SUMMARY\n${summary}\n\n`;
+  if(experiences.length) { text += 'EXPERIENCE\n'; experiences.forEach(e => { text += `${e.role} at ${e.company} (${e.start||''} - ${e.end||''})\n${e.desc||''}\n\n`; }); }
+  if(skills.length) text += `SKILLS\n${skills.join(', ')}\n\n`;
+  navigator.clipboard.writeText(text).then(() => showToast('Resume text copied!','success')).catch(()=>showToast('Copy failed','error'));
+}
+
+function shareLink() {
+  const name = document.getElementById('p-name').value||'Resume';
+  const fakeUrl = `https://resume-builder.app/r/${btoa(name).replace(/=/g,'').substring(0,10)}`;
+  navigator.clipboard.writeText(fakeUrl).then(() => showToast('Share link copied: '+fakeUrl,'info')).catch(()=>showToast('Could not copy link','error'));
+}
+
+// ═══════════════════════════════════════════
+// TEMPLATES
+// ═══════════════════════════════════════════
+function selectTemplate(n) {
+  selectedTemplate = n;
+  document.querySelectorAll('.template-card').forEach((c,i) => c.classList.toggle('selected',i===n));
+  updatePreview();
+  showToast('Template selected!','success');
+}
+
+function openPreviewModal(n) {
+  const names = ['Executive Pro','Creative Minimal','Tech Modern','Classic Elegant','Bold Impact','Clean Startup'];
+  document.getElementById('modal-title').textContent = names[n]+' — Preview';
+  const content = buildResumeHTML();
+  document.getElementById('modal-body').innerHTML = `<div class="resume-preview">${content||'<p style="color:#64748b;text-align:center;padding:2rem;">Fill in your resume details first to see a preview.</p>'}</div>`;
+  document.getElementById('preview-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('preview-modal').classList.remove('open'); }
+
+// ═══════════════════════════════════════════
+// ATS CHECKER
+// ═══════════════════════════════════════════
+function runATS() {
+  const name = document.getElementById('p-name').value;
+  if(!name) { showToast('Fill in your resume to check ATS score!','error'); return; }
+  const summary = document.getElementById('p-summary').value;
+  let score = 0;
+  const details = [];
+
+  const hasName = !!name; score += hasName?10:0; details.push({label:'Name',score:hasName?10:0,max:10});
+  const hasTitle = !!document.getElementById('p-title').value; score += hasTitle?5:0; details.push({label:'Job Title',score:hasTitle?5:0,max:5});
+  const hasEmail = !!document.getElementById('p-email').value; score += hasEmail?5:0; details.push({label:'Email',score:hasEmail?5:0,max:5});
+  const hasPhone = !!document.getElementById('p-phone').value; score += hasPhone?5:0; details.push({label:'Phone',score:hasPhone?5:0,max:5});
+  const summaryScore = summary.length>50?15:summary.length>0?8:0; score += summaryScore; details.push({label:'Summary',score:summaryScore,max:15});
+  const expScore = Math.min(experiences.length*8,20); score += expScore; details.push({label:'Experience',score:expScore,max:20});
+  const eduScore = Math.min(educations.length*5,10); score += eduScore; details.push({label:'Education',score:eduScore,max:10});
+  const skillScore = Math.min(skills.length*2,15); score += skillScore; details.push({label:'Skills ('+skills.length+')',score:skillScore,max:15});
+  const projScore = Math.min(projects.length*3,10); score += projScore; details.push({label:'Projects',score:projScore,max:10});
+  const certScore = Math.min(certifications.length*2,5); score += certScore; details.push({label:'Certifications',score:certScore,max:5});
+
+  const color = score>=80?'#10b981':score>=60?'#f59e0b':'#ef4444';
+  const label = score>=80?'Excellent 🎉':score>=60?'Good 👍':'Needs Work ⚠️';
+
+  const resultEl = document.getElementById('ats-result');
+  resultEl.style.display='block';
+  resultEl.innerHTML = `<div class="ats-score-ring"><div class="ats-score-num" style="color:${color}">${score}<span style="font-size:1rem">/100</span></div><div style="font-size:0.82rem;color:${color};font-weight:600;">${label}</div></div>
+  <div class="ats-score-bar"><div class="ats-score-fill" style="width:${score}%;background:${color}"></div></div>
+  <div class="ats-details">${details.map(d=>`<div class="ats-item"><span>${d.label}</span><span style="color:${d.score===d.max?'#10b981':'#94a3b8'}">${d.score}/${d.max}</span></div>`).join('')}</div>`;
+  showToast(`ATS Score: ${score}/100 — ${label}`,'info');
+}
+
+// ═══════════════════════════════════════════
+// STATS COUNTER
+// ═══════════════════════════════════════════
+function animateStats() {
+  const stats = [
+    {el:'stat-0',target:500000,suffix:'+',display:v=>v>=1000?Math.round(v/1000)+'K+':v+'+'},
+    {el:'stat-1',target:98,suffix:'%',display:v=>v+'%'},
+    {el:'stat-2',target:6,suffix:'',display:v=>v+''},
+    {el:'stat-3',target:49,suffix:'★',display:v=>(v/10).toFixed(1)+'★'},
+  ];
+  stats.forEach(s => {
+    const el = document.getElementById(s.el);
+    let cur = 0;
+    const step = s.target/60;
+    const iv = setInterval(()=>{
+      cur = Math.min(cur+step,s.target);
+      el.textContent = s.display(Math.round(cur));
+      if(cur>=s.target) clearInterval(iv);
+    },20);
+  });
+}
+const statsObs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animateStats();statsObs.disconnect();}});},{threshold:0.3});
+statsObs.observe(document.getElementById('stats'));
+
+// ═══════════════════════════════════════════
+// TESTIMONIALS SLIDER
+// ═══════════════════════════════════════════
+function goSlide(n) {
+  currentSlide=n;
+  document.getElementById('testi-slider').style.transform=`translateX(-${n*100}%)`;
+  document.querySelectorAll('.testi-dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+}
+setInterval(()=>goSlide((currentSlide+1)%3),4000);
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function showToast(msg,type='info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  t.innerHTML = `<span>${icons[type]||'ℹ️'}</span>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.animation='slideOut 0.3s forwards'; setTimeout(()=>t.remove(),300); },3000);
+}
+
+// ═══════════════════════════════════════════
+// LOCAL STORAGE
+// ═══════════════════════════════════════════
+function saveLocal() {
+  try {
+    localStorage.setItem('resume-builder_data', JSON.stringify({
+      name:document.getElementById('p-name').value,
+      title:document.getElementById('p-title').value,
+      email:document.getElementById('p-email').value,
+      phone:document.getElementById('p-phone').value,
+      location:document.getElementById('p-location').value,
+      linkedin:document.getElementById('p-linkedin').value,
+      github:document.getElementById('p-github').value,
+      portfolio:document.getElementById('p-portfolio').value,
+      summary:document.getElementById('p-summary').value,
+      skills,experiences,educations,projects,certifications,languages
+    }));
+  } catch(e){}
+}
+
+function loadLocal() {
+  try {
+    const d = JSON.parse(localStorage.getItem('resume-builder_data'));
+    if(!d) return;
+    if(d.name) document.getElementById('p-name').value=d.name;
+    if(d.title) document.getElementById('p-title').value=d.title;
+    if(d.email) document.getElementById('p-email').value=d.email;
+    if(d.phone) document.getElementById('p-phone').value=d.phone;
+    if(d.location) document.getElementById('p-location').value=d.location;
+    if(d.linkedin) document.getElementById('p-linkedin').value=d.linkedin;
+    if(d.github) document.getElementById('p-github').value=d.github;
+    if(d.portfolio) document.getElementById('p-portfolio').value=d.portfolio;
+    if(d.summary) document.getElementById('p-summary').value=d.summary;
+    if(d.skills){skills=d.skills;renderSkills();}
+    if(d.experiences){experiences=d.experiences;renderExp();}
+    if(d.educations){educations=d.educations;renderEdu();}
+    if(d.projects){projects=d.projects;renderProj();}
+    if(d.certifications){certifications=d.certifications;renderCert();}
+    if(d.languages){languages=d.languages;renderLang();}
+    updatePreview();
+    if(d.name) showToast('Previous resume loaded from storage!','success');
+  } catch(e){}
+}
+
+// Feature card 3D tilt
+document.querySelectorAll('.feature-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+    card.style.transform=`translateY(-5px) rotateX(${-y*12}deg) rotateY(${x*12}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+});
+
+// Init
+loadLocal();
+</script>
+</body>
+</html>
